@@ -8,6 +8,13 @@ This file records user-facing changes only. Do not include commits, refactoring 
 
 - To be added.
 
+## [2.3.2] - 2026-12-02
+
+### Changes
+
+- SERP-only requests now ask for search results alone. A domain is optional and can be supplied to highlight a target site.
+- Clarify anonymous access to free searches and how to call the research tools directly.
+
 ## [2.3.1] - 2026-11-26
 
 ### Changes

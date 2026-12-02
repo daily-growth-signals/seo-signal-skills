@@ -3,12 +3,12 @@ name: research-growth-signals
 description: Research traceable public social and SEO signals through SignalDig, including bounded Douyin and TikTok search and hot lists, Zhihu, Xiaohongshu, and Instagram resources plus Threads topic signals. Use when a user asks for social discussions, posts, profiles, Douyin or TikTok search and trends, Zhihu questions or trends, search suggestions, keyword demand, SERP, competitors, GEO, backlinks, rankings, or traffic evidence. Use the unified research tools and never expose providers, workflows, or bindings.
 slug: research-growth-signals
 displayName: SignalDig Growth Research
-version: 2.3.1
+version: 2.3.2
 summary: Retrieve traceable public social and SEO signals through SignalDig's unified research tools.
 tags: [seo, social, mcp, signaldig, research]
 license: MIT
 metadata:
-  version: "2.3.1"
+  version: "2.3.2"
   homepage: "https://signaldig.com/"
 ---
 
@@ -213,8 +213,10 @@ For `operation="research"`, translate the user's request into the live
 - `request`: a required, non-empty natural-language research goal on every submit, including retries and single-scope requests.
 - `scope.market` and `scope.language`: normalized business inputs required by the live schema.
 - `scope.keyword`: required for every SEO scope except domain-only `geo_score`; omit it for `geo_score`.
-- Use `scope.domain` for traditional keyword/SERP/trend research, competitor analysis, GEO visibility,
-  and domain-level Geo Score evidence.
+- Require `scope.domain` for domain rank overview, competitor analysis, GEO visibility, and Geo Score.
+  For keyword overview, related keywords, SERP, trends, and X recent search, omit it unless the user
+  supplied a relevant site. In SERP, a supplied domain enables target-site match markers.
+- When the user asks only for SERP, submit `scope.data_scopes: ["serp"]` and read `serp_results`.
 - Use `scope.target` for backlink analysis, ranked-keyword inventory, or traffic estimation when the target is a domain, subdomain, or webpage URL. Do not send both `domain` and `target`.
 - `scope.data_scopes`: required, explicit, non-empty, unique, and limited to the smallest useful evidence set supported by the user's goal.
 - `scope.search_engine`: set only from the user's explicit engine choice; otherwise use the service default.

@@ -164,26 +164,26 @@ YouTube is a named Social resource operation. Use the stable `channel_id` return
 
 ## Tool: `research_seo_signals`
 
-Use `scope.domain` for traditional keyword/SERP/trend research, competitor analysis, and GEO
-visibility. Use `scope.target` for backlink, ranked-keyword, or traffic research when the target is a
+Require `scope.domain` for domain rank overview, competitor analysis, and GEO visibility. Keyword
+overview, related keywords, SERP, trends, and X recent search can omit it. A supplied domain enables
+target-site match markers in SERP. Use `scope.target` for backlink, ranked-keyword, or traffic research when the target is a
 domain, subdomain, or webpage URL. `domain` and `target` are mutually exclusive. Every formal research submit must
 include a non-empty, unique `scope.data_scopes` list. Select the smallest useful evidence set for the
 user's goal; omission is invalid and never means “all.” Interpret intent semantically rather than
 requiring users to name a Dataset or use one of the examples below verbatim.
 
-Submit a traditional or domain-based analysis:
+Submit a SERP-only query:
 
 ```json
 {
   "action": "submit",
   "operation": "research",
-  "request": "Research demand and current SERP patterns for AI SEO tools",
+  "request": "Get current SERP results for AI SEO tools",
   "scope": {
     "keyword": "AI SEO tools",
-    "domain": "example.com",
     "market": "US",
     "language": "en",
-    "data_scopes": ["keyword_overview", "serp"]
+    "data_scopes": ["serp"]
   },
   "research_depth": "standard",
   "refresh": false
