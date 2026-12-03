@@ -46,7 +46,7 @@ Results:
 
 The service validates and maps all platform-native parameters. `result_budget.total` is a hard upper bound across the explicitly requested platforms. It does not authorize additional platforms, broader queries, or unbounded traversal. Constraints must be source-scoped; likes/replies/reposts belong to X, while score/comments belong to Reddit.
 
-The public topic-search source list is X, Reddit, Xiaohongshu, Zhihu, and Threads. All five use the same `research_social_signals` Tool and `social_posts` Dataset. This list describes SignalDig's user-facing coverage; it does not reveal or select an underlying data provider. Source-specific limits and unsupported constraints are reported through `coverage` and `limitations`.
+The public topic-search source list is X, Reddit, Xiaohongshu, Zhihu, and Threads. All five use the same `research_social_signals` Tool and `social_posts` Dataset. This list describes SignalDig's user-facing coverage; it does not reveal or select an underlying data provider. Source-specific limits and unsupported constraints are reported through `coverage` and `limitations`. For direct Quora data, use the [named Quora operations](#quora-resources) with `target` and read `social_resources`.
 
 Every newly published research capability must enter the unified Research MCP and this Skill in the same release. Topic-search sources extend `scope.platforms`; entity, feed, or ID-based capabilities extend an appropriate operation/target shape or public Dataset instead of creating another public MCP connection.
 
@@ -61,9 +61,23 @@ For explicit free Social search, submit `operation="free_channel_search"` with
 `operation`, and the complete returned `analysis_id` on the same connection.
 Wait for `poll_after_seconds` between reads.
 
+### Quora resources
+
+| Operation | Target | Pagination |
+| --- | --- | --- |
+| `quora_question_search` | `quora_keyword`, optional `quora_page` (1–6, starts at 1) | Pass `data.next_page` as `quora_page`; null ends pagination. |
+| `quora_question_detail` | `quora_question_url` (question URL or slug) | Single response containing question metadata, topics, related questions, and visitor-visible answers. Merged answers can include `original_question`. |
+| `quora_question_answers` | `quora_question_url` (question URL or slug) | Pass `data.next_cursor` as `quora_cursor` while `data.has_more` is true. |
+| `quora_topic` | `quora_topic` (topic URL or slug) | Pass `data.next_cursor` as `quora_cursor` while `data.has_more` is true. |
+
+Submit one page per call and read the `social_resources` dataset. Cite question and answer URLs.
+Search reflects public search coverage. Answer pages preserve source ranking and can contain fewer
+than ten items. A short page can have a continuation cursor. Topic pages include related topics,
+top writers, and questions with a leading answer when available.
+
 ## Social Entity Retrieval
 
-The same Social Tool also accepts three bounded business operations:
+The same Social Tool also accepts named operations for bounded public resources. See [Quora resources](#quora-resources) for the four Quora operations.
 
 ```json
 {
