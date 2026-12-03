@@ -6,7 +6,8 @@ This file records user-facing changes only. Do not include commits, refactoring 
 
 ### Changes
 
-- To be added.
+- Search public Quora questions, read question details and paginated answers, and look up topic pages through the Social research tool.
+- Explain how to call Quora with a named operation and read the returned evidence and continuation fields. Threads discussions remain available through Social topic search.
 
 ## [2.3.2] - 2026-12-02
 
