@@ -8,6 +8,14 @@ This file records user-facing changes only. Do not include commits, refactoring 
 
 - To be added.
 
+## [2.3.4] - 2026-12-08
+
+### Changes
+
+- For social searches with engagement thresholds, apply supported filters during search and check the remaining conditions against returned metrics. X posts requested with over 10K views must have more than 10,000 reported impressions.
+- Report how many candidates were checked, how many had the required metric, and how many matched. Keep follow-up searches bounded and explain any coverage limits.
+- Clarify effective search date ranges by platform and how to read and page through Social and SEO results.
+
 ## [2.3.3] - 2026-12-03
 
 ### Changes

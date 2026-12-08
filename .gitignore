@@ -6,3 +6,6 @@ _site/
 .AGENT_GUIDE.md
 node_modules/
 .specstory
+.env
+.env.*
+!.env.example

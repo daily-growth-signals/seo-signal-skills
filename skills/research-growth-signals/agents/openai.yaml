@@ -1,8 +1,8 @@
 interface:
   display_name: "SignalDig Growth Research"
-  short_description: "Research social, SEO, and Quora signals"
+  short_description: "Research social, SEO, and website metrics"
   brand_color: "#6366F1"
-  default_prompt: "Use $research-growth-signals to research my question with the smallest useful Social or SEO evidence scope, include Quora questions, answers, or topics when requested, and poll each analysis to a terminal state."
+  default_prompt: "Use $research-growth-signals to research my question with the smallest useful Social or SEO evidence scope, include Quora resources or Semrush and Similarweb metrics when requested, and poll each analysis to a terminal state."
 dependencies:
   tools:
     - type: "mcp"

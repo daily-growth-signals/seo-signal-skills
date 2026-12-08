@@ -4,28 +4,59 @@ The public research connection exposes two asynchronous business tools. The live
 
 ## Tool: `research_social_signals`
 
-Submit:
+### Topic search submit fields
+
+| Field | Required | Accepted values and behavior |
+| --- | --- | --- |
+| `action` | Yes | `submit`. |
+| `operation` | No | Defaults to `topic_search`. |
+| `request` | Yes | Non-empty text, 1–2,000 characters. Describe the user's goal. Put the exact search text in `search.query` when available. |
+| `scope.platforms` | Yes | 1–5 distinct entries from `x`, `reddit`, `xiaohongshu`, `zhihu`, `threads`. Include only the requested platforms. |
+| `scope.time_range` | No | `relative`, `absolute`, or `recent`. See the [platform time-range table](#topic-search-time-ranges-by-platform) for required subfields and effective windows. |
+| `search.query` | No | Search text, 1–512 characters. If omitted, the request text supplies the fallback. Use structured constraints instead of platform search operators. |
+| `search.concepts`, `search.entities` | No | Up to 20 strings each, 1–120 characters per string. For Reddit, Xiaohongshu, Zhihu, and Threads, non-empty lists take precedence over `search.query` and are joined into one query with spaces. They do not run separate searches. Omit both for a single phrase. |
+| `search.language` | No | Language code such as `en`, `zh`, or `zh-CN`. Currently applied as a results language filter on X. Other topic platforms report this constraint as unsupported. |
+| `search.search_scope` | No | `auto` by default. `recent` and `full_archive` are X-specific and require X in `scope.platforms`. |
+| `search.source_constraints` | No | Up to 20 items. Every item names its sources and uses a documented [constraint kind and metric](#social-metric-filters-and-coverage). |
+| `search.retrieval_mode` | No | `auto` (default) or `lexical`. |
+| `result_budget.total` | No | Integer `1–200`, default `50`. This is the overall result limit, independent of page size. |
+| `result_budget.per_source` | No | Map explicitly requested platforms to positive integer limits. Their sum must fit within `result_budget.total`. |
+| `result_budget.allocation` | No | `balanced`, the default and only accepted value. |
+| `max_results` | No | Legacy alternative to `result_budget`, integer `1–200`. Supply at most one of the two. |
+| `research_depth`, `refresh` | No | `quick`, `standard` (default), or `deep`; Boolean `refresh` defaults to `false`. |
+
+Topic submits use `scope` and optional `search`. Use `target` only with its matching resource operation. Reserve result paging fields for `get` calls.
+
+Example for a user asking for up to 50 discussions about GPT-6 on X from the last 30 days. Add other platforms only when the user requests those sources.
 
 ```json
 {
   "action": "submit",
-  "request": "Research recent GPT-6 discussions, concerns, and expectations",
+  "request": "Find recent discussions about GPT-6 on X",
   "scope": {
-    "platforms": ["xiaohongshu", "x", "reddit", "zhihu", "threads"],
+    "platforms": ["x"],
     "time_range": {"mode": "relative", "value": "30d"}
   },
   "search": {
-    "query": "GPT-6 discussions, concerns, and expectations",
+    "query": "GPT-6",
     "language": "en",
     "retrieval_mode": "auto"
   },
-  "result_budget": {"total": 200},
+  "result_budget": {"total": 50},
   "research_depth": "standard",
   "refresh": false
 }
 ```
 
-Status:
+### Formal status and result fields
+
+| Read | Fields |
+| --- | --- |
+| Status | `action: "get"`, `view: "status"`, and either one `analysis_id` or `analysis_ids` containing 1–8 ordered IDs. |
+| Results | `action: "get"`, `view: "results"`, one ID or ordered IDs, and one `dataset`. `page_size` is optional, an integer `1–100` with default `50`. For the next result page, set `result_cursor` to the returned `page.next_cursor` and keep the original dataset and ID order. |
+| Legacy results without `view` | `action: "get"`, one `analysis_id`, optional `result_cursor`, and optional `result_page_size` (`10–100`, default `50`). Prefer the explicit results view and `page_size` for new calls. |
+
+Status example:
 
 ```json
 {"action": "get", "analysis_id": "<returned analysis_id>", "view": "status"}
@@ -36,30 +67,64 @@ Results:
 ```json
 {
   "action": "get",
-  "analysis_ids": ["<analysis 1>", "<analysis 2>"],
+  "analysis_id": "<returned analysis_id>",
   "view": "results",
   "dataset": "social_posts",
-  "page_size": 20,
-  "result_cursor": null
+  "page_size": 20
 }
 ```
 
 The service validates and maps all platform-native parameters. `result_budget.total` is a hard upper bound across the explicitly requested platforms. It does not authorize additional platforms, broader queries, or unbounded traversal. Constraints must be source-scoped; likes/replies/reposts belong to X, while score/comments belong to Reddit.
 
-The public topic-search source list is X, Reddit, Xiaohongshu, Zhihu, and Threads. All five use the same `research_social_signals` Tool and `social_posts` Dataset. This list describes SignalDig's user-facing coverage; it does not reveal or select an underlying data provider. Source-specific limits and unsupported constraints are reported through `coverage` and `limitations`. For direct Quora data, use the [named Quora operations](#quora-resources) with `target` and read `social_resources`.
-
-Every newly published research capability must enter the unified Research MCP and this Skill in the same release. Topic-search sources extend `scope.platforms`; entity, feed, or ID-based capabilities extend an appropriate operation/target shape or public Dataset instead of creating another public MCP connection.
+Check source limits and unsupported constraints in `coverage` and `limitations`. Read [Quora operations](#quora-resources) for direct Quora requests.
 
 Formal Social submits always require a non-empty `request`. On formal get, omit
 `operation`, including after named resource submits; the analysis ID identifies the operation. Poll with
 `{"action":"get","analysis_id":"<id>","view":"status"}`.
-Read topic evidence with `view="results", dataset="social_posts"` and resource evidence
-with `view="results", dataset="social_resources"`.
+Read topic evidence with `view="results", dataset="social_posts"`. For named resource operations,
+use `social_resources` unless the [entity operation](#social-entity-retrieval) specifies `social_posts`
+or `social_profiles`.
 
 For explicit free Social search, submit `operation="free_channel_search"` with
 `channel_query={channel, keyword}`. Poll using only `action="get"`, the same
 `operation`, and the complete returned `analysis_id` on the same connection.
 Wait for `poll_after_seconds` between reads.
+
+### Topic search time ranges by platform
+
+Set `scope.time_range` to `{"mode":"relative","value":"7d"}` for a lookback from submission time. Use positive integers with `h`, `d`, or `w`. For fixed dates, use `mode: "absolute"` with timezone-aware `start` and `end`, with `end` after `start`. `{"mode":"recent"}` adds no explicit date filter.
+
+| Platform | Relative time | Absolute time |
+| --- | --- | --- |
+| X | Applies explicit start and end timestamps. With `search.search_scope: "auto"`, requests outside the last seven days use archive search. Explicit `recent` rejects ranges outside that window. | Applies explicit timestamps. Archive search requires a bounded range. |
+| Reddit | Maps to hour, day, week, month, or year. For example, `2d` uses a week and `30d` uses a month. These are platform windows and can differ from the requested duration. | Unsupported. |
+| Xiaohongshu | Use `1d`, `7d` (or `1w`), or `26w` for day, week, and half-year windows. Other requests such as `30d` have no matching native filter. | Unsupported. |
+| Zhihu | Maps to day, week, month, three months, half-year, or year. For example, `30d` uses a month. Ranges over 366 days are unsupported. | Unsupported. |
+| Threads | Unsupported for topic search. | Unsupported. |
+
+For a multi-platform request, the same `scope.time_range` is evaluated separately for each platform. Report the effective window or lack of filtering per platform using terminal `coverage` and `limitations`. An accepted request or a platform time bucket does not establish exact date coverage. These rules apply to `topic_search`; named resource operations use their own documented `target` fields.
+
+### Social metric filters and coverage
+
+For formal topic searches, each `search.source_constraints` entry uses a `kind` and 1–5 distinct `sources` selected from the requested platforms. Supported kinds are `exclude_reposts` (X only, no metric or value) and `minimum_metric`. Each `minimum_metric` entry takes `sources`, `metric`, `operator: "gte"`, and an integer `value` from 0 to 2,147,483,647. X accepts `likes`, `replies`, and `reposts`; Reddit accepts `score` and `comments`. For a strict lower bound on integer counts, encode the next integer when it fits the schema. For example, “more than 100 likes on X” maps to:
+
+```json
+{"kind":"minimum_metric","sources":["x"],"metric":"likes","operator":"gte","value":101}
+```
+
+X post impressions (`impression_count` in returned post metrics) can be present in results, but are not accepted as a topic-search `minimum_metric`. For “AI Image Generation Prompt, over 10K views,” search the keyword and check the returned post impression counts for values greater than 10,000. Named resource searches accept only their documented `target` fields. Check the specific operation for an exact threshold parameter before using one. Free channel search accepts only the channel and keyword.
+
+Inspect terminal coverage and limitations before claiming that a requested threshold was enforced. When filtering returned records, treat missing counts as unknown and distinguish an empty batch, an unavailable metric, and a batch with observed values but no matches.
+
+For additional coverage within the user's authorized scope:
+
+| More results available | How to continue |
+| --- | --- |
+| `page.has_more=true` with `page.next_cursor` | Read the next page of already collected results with `result_cursor`, the same analysis ID or ordered IDs, and the same dataset. |
+| A named resource operation reports another source page | Submit one bounded request with the same search target and the continuation field documented for that operation. Poll and read the new analysis. |
+| A topic search reached its collection budget | If coverage confirms the budget limited collection and the user authorizes a higher bounded total, submit a new topic search with the same scope and conditions and the higher supported `result_budget.total`. Deduplicate overlapping candidates. |
+
+An exhausted result cursor only describes already collected rows. Without a supported way to collect more, report the checked coverage and stop. Every continuation must also respect the [Social search depth limit](social-search.md#limits-on-continuing-a-social-search), including when the user authorizes broader coverage. Do not reset the page or candidate limit by starting a new analysis.
 
 ### Quora resources
 
@@ -178,6 +243,24 @@ YouTube is a named Social resource operation. Use the stable `channel_id` return
 
 ## Tool: `research_seo_signals`
 
+### SEO market and language by data scope
+
+Formal research requires both `scope.market` (two-letter country code, such as `US` or `GB`) and `scope.language` (research language code, such as `en`, `pt-BR`, or `zh-CN`). Select the evidence family first, then use the table to determine whether these fields change the data returned.
+
+| `scope.data_scopes` entry | Country or region behavior | Language behavior |
+| --- | --- | --- |
+| `keyword_overview`, `related_keywords`, `domain_rank_overview`, `competitor_analysis`, `geo_analysis`, `ranked_keywords`, `bulk_traffic_estimation` | Market-specific data for supported market/language pairs. `bulk_traffic_estimation` is a market-specific estimate, not measured worldwide visits. | The pair is validated for the selected data family. `keyword_overview` can include component fields with different coverage, so do not describe every field as country-filtered. |
+| `serp` | Localizes search results to the supported market for the selected engine. `scope.search_engine` accepts `google` (default) or `bing`. | Google and Bing support different market/language pairs. For example, `CN` with `zh-CN` is supported for Bing SERP in the current capability table and does not imply Google SERP or keyword metrics support the same pair. |
+| `google_trends` | Uses the selected market for regional trends. | The pair is validated against Trends availability. Do not interpret `language` as a filter on the language of individual searchers. |
+| `semrush_keywords`, `semrush_overview` | `market` selects a Semrush regional database. Use a supported database and keep each scope in its own request. | `language` is required by the request schema and does not select another Semrush dataset. |
+| `geo_score` | Fixed to `US`. | Fixed to `en`. Submit `geo_score` alone. |
+| `backlink_analysis`, `x_recent_search` | These scopes do not apply the SEO market filter. Backlinks are target-based and X recent search is query-based. | `language` is still required and does not filter these scopes. |
+| `similarweb_overview` | Returns website-wide estimates. A country breakdown may be present, but `market` does not request visits from just that country. | `language` is still required and does not filter the metrics. |
+
+When a user asks for a country-specific metric, explain if the selected scope cannot provide that slice. Do not label website-wide or target-wide data with the submitted placeholder market. If validation rejects a market/language pair for the chosen scope or search engine, report the affected scope and use the supported choices returned by the service. Do not silently change the country, language, engine, or evidence family.
+
+Free keyword difficulty takes `free_query.market` and `free_query.language` for its own keyword-data coverage. Free Google or Bing channel search accepts `channel_query.channel` and `channel_query.keyword` only, with no explicit market or language filter.
+
 Require `scope.domain` for domain rank overview, competitor analysis, and GEO visibility. Keyword
 overview, related keywords, SERP, trends, and X recent search can omit it. A supplied domain enables
 target-site match markers in SERP. Use `scope.target` for backlink, ranked-keyword, or traffic research when the target is a
@@ -208,11 +291,11 @@ Poll the returned analysis after `retry_after_seconds` with the same authenticat
 one matching Dataset at a time:
 
 ```json
-{"action":"get","operation":"research","analysis_id":"<analysis_id>","view":"status"}
+{"action":"get","analysis_id":"<analysis_id>","view":"status"}
 ```
 
 ```json
-{"action":"get","operation":"research","analysis_id":"<analysis_id>","view":"results","dataset":"keyword_overview"}
+{"action":"get","analysis_id":"<analysis_id>","view":"results","dataset":"serp_results"}
 ```
 
 For an explicit free keyword difficulty request on an authenticated connection, submit once:
@@ -247,9 +330,9 @@ accept a keyword:
 ```json
 {
   "action": "submit",
-  "request": "Score example.com's AI-search visibility and show the evidence",
+  "request": "Score signaldig.com's AI-search visibility and show the evidence",
   "scope": {
-    "domain": "example.com",
+    "domain": "signaldig.com",
     "market": "US",
     "language": "en",
     "data_scopes": ["geo_score"]
@@ -267,7 +350,7 @@ For a page-level ranked-keyword, backlink, or traffic request, replace `domain` 
   "request": "Research the keywords this page ranks for",
   "scope": {
     "keyword": "AI SEO tools",
-    "target": "https://example.com/docs/ai-seo",
+    "target": "https://signaldig.com/",
     "market": "US",
     "language": "en",
     "data_scopes": ["ranked_keywords"]
@@ -326,6 +409,82 @@ For a paginated Dataset, request the first page without `result_cursor`, then pa
 `page.has_more` is false and `page.next_cursor` is null; do not attempt to split nested arrays inside
 the aggregate record.
 
+### Semrush and Similarweb
+
+Submit one dedicated scope with `action=submit` on `research_seo_signals`. Include `market` and
+`language`, omit `target` and `search_engine`, and use the same scope name for the results Dataset.
+
+```json
+{
+  "action": "submit",
+  "request": "Check Semrush domain metrics for signaldig.com",
+  "scope": {
+    "data_scopes": ["semrush_overview"],
+    "domain": "signaldig.com",
+    "market": "US",
+    "language": "en"
+  }
+}
+```
+
+Semrush keyword difficulty
+
+```json
+{
+  "action": "submit",
+  "operation": "research",
+  "request": "Check Semrush keyword difficulty for keyword difficulty checker",
+  "scope": {
+    "data_scopes": [
+      "semrush_keywords"
+    ],
+    "keyword": "keyword difficulty checker",
+    "market": "US",
+    "language": "en"
+  }
+}
+```
+
+Similarweb website traffic
+
+```json
+{
+  "action": "submit",
+  "operation": "research",
+  "request": "Check Similarweb website traffic for signaldig.com",
+  "scope": {
+    "data_scopes": [
+      "similarweb_overview"
+    ],
+    "domain": "signaldig.com",
+    "market": "US",
+    "language": "en"
+  }
+}
+```
+
+| Scope and Dataset | Input | Contents of the aggregate record's `data` |
+| --- | --- | --- |
+| `semrush_overview` | Bare `domain` | `items` with domain authority, backlink and referring-domain counts, AI visibility and top keywords when present |
+| `semrush_keywords` | Single `keyword` | `items` with estimated monthly search volume, CPC in USD, `keyword_difficulty` from 0 to 100, paid competition density from 0 to 1, intent, related terms and questions |
+| `similarweb_overview` | Bare `domain` | `found` and `data` with website-wide estimated monthly visits, ranks, engagement, recent history and channel shares from 0 to 1 |
+
+Poll with `action=get`, `view=status`, and the original `analysis_id`. After completion,
+use `action=get` with `view=results`, the same ID, and `dataset` set to the submitted scope.
+Read each aggregate result with a single analysis ID. These Datasets have no continuation cursor. Semrush
+uses `market` as the regional database. Similarweb's snapshot timestamp is in Unix UTC seconds
+and its metrics cover the whole website. Empty Semrush `items` or Similarweb `found=false`
+indicates no data for the submitted query. Missing numeric fields are unknown.
+
+## Result Reading and Failure Handling
+
+- Status can be read for one `analysis_id` or an ordered `analysis_ids` list. Read formal results only once they are terminal or partially terminal. Prefer explicit status and results views. Legacy reads without a view remain compatible.
+- Each results call reads one page. `page_size` is an upper bound and a short page can still have a next cursor. For a request to read `N` more pages, stop after `N` or when `page.has_more=false`, whichever comes first. After reaching the page budget, report whether more results remain. Aggregate SEO datasets return one record without a continuation cursor.
+- Keep one dataset, the same ordered analysis IDs, and the exact returned cursor for each paginated read. Never invent continuations or silently replace a rejected dataset with a different evidence family. Explain the limitation or ask which supported evidence family the user wants.
+- If the live schema supports `action="discover"`, use it to confirm a query, its fields, or the result dataset when needed. The anonymous directory does not require an installation credential. Free search submission still requires one, and formal research requires an authorized account.
+- If the MCP tool returns `isError: true`, read the correction in text `content` and any available structured details. Retry a corrected submit once only when the tool confirms the original was not executed and the correction preserves the requested source, target, filters, and budget. If a required business input is still unknown, ask only for that input.
+- On a deadline, return the analysis ID and status so polling can resume without submitting again. On partial completion, preserve evidence and identify gaps. Empty results are a coverage limitation. For a failed analysis, explain that it could not complete and avoid speculation about hidden causes.
+
 ## Public Response
 
 Legacy calls without `view` return the original response envelope:
@@ -353,12 +512,7 @@ New result responses return:
 - `page.returned_count`, `page.has_more`, `page.next_cursor`, and `page.stop_reason`.
 - actual `coverage` and safe `limitations`.
 
-Use `page.next_cursor` as the next call's `result_cursor` only with the same account, tool direction, ordered analysis IDs, and Dataset. A smaller-than-requested page can be a response-size safety boundary; it does not imply missing provider data.
-One results call reads one page. A request for "more" without a count authorizes at most one additional
-page. An explicit request for `N` more pages authorizes at most `N` additional calls, stopping early when
-`page.has_more` is false. For "all results" or a complete export without a page limit, ask the user for a
-maximum page count instead of following cursors without a fixed bound. When the budget ends while
-`page.has_more` is true, report that more collected results remain.
+Use `page.next_cursor` on the same account and tool. Follow the [result reading rules](#result-reading-and-failure-handling) for cursor use and page limits. A smaller-than-requested page may reflect the response size limit.
 
 Never infer internal providers, workflows, operations, bindings, storage, prompts, or native pagination state from this response.
 

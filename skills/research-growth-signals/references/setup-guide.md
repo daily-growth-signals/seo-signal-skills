@@ -10,3 +10,5 @@ After connecting, the visible tool inventory must include:
 - `research_seo_signals`
 
 The alias is client-defined and has no effect on the Skill. Installing this Skill alone does not connect the MCP service.
+
+For explicitly requested anonymous search on a supported client, the client supplies the `X-SignalDig-Installation` header.
