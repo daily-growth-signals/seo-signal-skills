@@ -1,12 +1,17 @@
 # Changelog
 
-This file records user-facing changes only. Do not include commits, refactoring details, migration history, or internal implementation notes. Before a release, a human or AI drafts `[Unreleased]`; after human review, run `bash scripts/prepare-release-notes.sh vX.Y.Z` to finalize both language versions.
-
 ## [Unreleased]
 
 ### Changes
 
 - To be added.
+
+## [2.4.0] - 2026-12-11
+
+### Changes
+
+- **4 new SEO queries** cover Google Autocomplete, related searches and People Also Ask, top and rising queries in Google Trends, and competitors’ ranking keywords and pages in SpyFu.
+- **Compare search interest across time periods** and see where data is missing or interest scored zero.
 
 ## [2.3.4] - 2026-12-08
 

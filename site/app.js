@@ -1,26 +1,130 @@
 // ── Internationalization (i18n) ──
 const I18N = {
   en: {
+    "ask.tag": "PROMPT LIBRARY",
+    "ask.title": "What should<br> I build next?",
+    "ask.intro": "Explore 31 AI prompts to find product ideas, see where competitors get traffic and turn real conversations into content.",
+    "ask.view": "Browse prompts ↓",
+    "ask.start": "Get started",
+    "ask.try": "Try this prompt",
+    "ask.p0": "Find recurring complaints about manual work on Reddit and X. Pick three problems one person could tackle, explain the workaround people use today and link to the original posts.",
+    "ask.copy": "Copy prompt",
+    "ask.paste": "Your AI assistant will check for SignalDig first.",
+    "ask.setup": "Connect SignalDig",
+    "ask.help": "Choose ChatGPT or Grok to open a prompt. If the text is missing, copy and paste it.",
+    "ask.guard": "Before researching, check whether the SignalDig Skill is installed if you can, and verify that this chat can access the required SignalDig MCP tools using discovery. If setup is missing or access cannot be verified, show me the setup guide at {url} and wait. Do not ask for an API key in chat. Once connected, use only SignalDig for research and flag missing data.",
+    "ask.choose": "What do you want to research?",
+    "ask.group0": "Find a product idea",
+    "ask.group1": "Grow search traffic",
+    "ask.group2": "Plan social content",
+    "ask.role0": "Founders & solo developers",
+    "ask.q0": "What could I build on my own?",
+    "ask.q1": "Where do I find needs without an audience?",
+    "ask.p1": "I have no users yet. Find public requests for a tool to manage several social accounts. Group them by task and quote the wording people use when they ask for help.",
+    "ask.q2": "What do search results leave unanswered?",
+    "ask.p2": "Search Google for “Reddit comment analysis”. Compare the first ten results with related questions. Which tasks seem to lack a usable tool? Tell me what I should verify before building one.",
+    "ask.more0": "7 more questions",
+    "ask.q3": "What do viewers wish a product could do?",
+    "ask.p3": "Find three YouTube reviews of social scheduling tools. Read the public comments and list feature requests that appear under more than one video, with links.",
+    "ask.q4": "Would anyone pay for this?",
+    "ask.p4": "Find posts about paying for SEO reports. Separate people who already pay, people naming a budget and people asking for something free. Show one example per group where available.",
+    "ask.q5": "Is there room for a simpler alternative?",
+    "ask.p5": "Find complaints about Semrush and Ahrefs pricing on Reddit. Which single jobs do people still need after they cancel? Link to examples and flag guesses.",
+    "ask.q6": "Is my product idea worth pursuing?",
+    "ask.p6": "I want to build a RedNote analytics tool for US creators. Compare search demand, trends and public discussions. Give me the strongest evidence for and against the idea.",
+    "ask.q7": "Is this a lasting need or a passing spike?",
+    "ask.p7": "Compare 7-day, 90-day and 12-month Google Trends charts for RedNote analytics in the US. Look for recurring interest and check discussions around spikes.",
+    "ask.q8": "What should the first version include?",
+    "ask.p8": "For a social media reporting tool, compare recurring user complaints with what competing products appear to cover. Pick three tasks for the first version and explain what can wait.",
+    "ask.q9": "Where could I find my first users?",
+    "ask.p9": "Find Reddit communities and public X discussions where people ask how to compare social accounts. Link to recent conversations and suggest a helpful question I could ask in each.",
+    "ask.role1": "SEO & website growth",
+    "ask.q10": "Is this keyword worth targeting?",
+    "ask.p10": "Check US search volume, difficulty and cost per click for “RedNote analytics” with Semrush. Compare Google Trends and the top results. Should signaldig.com invest in a page for it?",
+    "ask.q11": "Where do competitors get their traffic?",
+    "ask.p11": "Find three search competitors for signaldig.com. Use Similarweb to compare estimated visits over three months, top countries and traffic sources. Which sites rely most on organic search?",
+    "ask.q12": "Which keywords bring competitors visitors?",
+    "ask.p12": "Use SpyFu to find competitors’ non-brand organic keywords, ranking pages and estimated clicks. Check the most promising terms in Semrush and explain which ones fit signaldig.com.",
+    "ask.more1": "8 more questions",
+    "ask.q13": "Which terms are easier to rank for?",
+    "ask.p13": "Expand “social media analytics” with Google Autocomplete and related searches. Check demand and difficulty in the US, then shortlist five specific terms with relatively weak competition.",
+    "ask.q14": "Which pages might my site be missing?",
+    "ask.p14": "Compare signaldig.com with two competing domains. Group non-brand keywords by intent and list queries where competitors rank but our site did not appear in the sample.",
+    "ask.q15": "What do searchers actually want?",
+    "ask.p15": "For “Xiaohongshu analytics”, group the top ten Google results into tools, tutorials, comparisons and reports. Which format dominates, and what questions remain?",
+    "ask.q16": "Should I write a guide or build a tool?",
+    "ask.p16": "Compare results for Reddit analytics and Reddit engagement calculator. Recommend a page format for each and describe the first thing visitors should be able to do.",
+    "ask.q17": "Which searches are taking off?",
+    "ask.p17": "Find Top and Rising Google Trends queries for AI SEO over 30 days. Check the timelines for the strongest candidates, including those with little recorded monthly volume.",
+    "ask.q18": "Where could I earn relevant links?",
+    "ask.p18": "Look at sites linking to competitors of signaldig.com. Find relevant resource lists and guides, link to the referring pages and explain what useful material we could contribute.",
+    "ask.q19": "Which brands appear in AI search?",
+    "ask.p19": "Check which brands and pages appear in AI answers about social analytics. Is SignalDig mentioned? Compare the cited topics and identify missing evidence on our site.",
+    "ask.q20": "What should I work on this month?",
+    "ask.p20": "Plan 30 days of SEO work for signaldig.com. Rank updates to existing pages, new tools and new articles by evidence of demand, effort and likely value.",
+    "ask.role2": "Social media teams & creators",
+    "ask.q21": "What’s trending in my niche?",
+    "ask.p21": "Find popular discussions about AI tools on Reddit, X and RedNote from the last seven days. Show what people are asking, where each topic is active and a link to an example.",
+    "ask.q22": "Why does this account get attention?",
+    "ask.p22": "Ask me for a RedNote profile link, then review up to 20 recent posts. Compare topics, headlines, posting frequency and engagement. Which patterns are worth trying?",
+    "ask.q23": "What should I post next week?",
+    "ask.p23": "Use recent questions about independent software development on RedNote and Zhihu to plan seven posts. Give each a headline, an angle and a link to the discussion behind it.",
+    "ask.more2": "7 more questions",
+    "ask.q24": "What makes people save a post?",
+    "ask.p24": "Compare RedNote posts about AI productivity tools. Look at likes, saves and comments separately. What do the most saved posts have in common?",
+    "ask.q25": "Which accounts should I study?",
+    "ask.p25": "Find creators who regularly review AI tools on RedNote. Recommend three accounts based on topic fit and recent engagement, with an example post from each.",
+    "ask.q26": "What questions keep coming up in comments?",
+    "ask.p26": "Read public comments on recent YouTube videos about SEO tools. Group recurring questions and turn five unanswered ones into video ideas.",
+    "ask.q27": "How do competitors plan their posts?",
+    "ask.p27": "Ask me for three Instagram profiles. Compare recent themes, cadence and engagement within each account. Suggest one experiment for my next post.",
+    "ask.q28": "Which ideas could travel across platforms?",
+    "ask.p28": "Compare discussions about solo businesses on X, Reddit, Zhihu and RedNote. Find topics with strong interest on one platform and few examples on another. Explain the sample limits.",
+    "ask.q29": "How do people describe my brand?",
+    "ask.p29": "Find public mentions of SignalDig on Reddit and X. Separate praise, complaints and questions, include source links and flag any ambiguous brand matches.",
+    "ask.q30": "Which overseas topics fit my audience?",
+    "ask.p30": "Find AI tool discussions on Reddit and X that may interest RedNote readers. Propose three localized angles and explain what needs to change for each audience.",
+    "ask.data": "Where the data comes from",
+    "ask.name0": "Similarweb",
+    "ask.source0": "Compare estimated visits, traffic sources and top countries across competing sites.",
+    "ask.name1": "SpyFu",
+    "ask.source1": "Find organic keywords, changes in rank and the pages that rank.",
+    "ask.name2": "Semrush",
+    "ask.source2": "Check monthly search volume, ranking difficulty and cost per click.",
+    "ask.name3": "Google Trends",
+    "ask.source3": "Compare search interest over time and find top and rising queries.",
+    "ask.name4": "Google & Bing",
+    "ask.source4": "Review search results. Explore Google autocomplete suggestions, related searches and common questions.",
+    "ask.name5": "Reddit · X · Threads",
+    "ask.source5": "Find public discussions, recurring frustrations and requests for alternatives.",
+    "ask.name6": "RedNote · Zhihu",
+    "ask.source6": "Explore RedNote posts and profiles alongside questions and answers on Zhihu.",
+    "ask.name7": "YouTube · Instagram",
+    "ask.source7": "Study videos, posts and public comments to find new topics.",
+    "ask.name8": "TikTok · Douyin · Quora",
+    "ask.source8": "Explore short video trends and research questions people ask on Quora.",
+    "ask.all": "Explore all data sources →",
+    "ask.faq": "Common questions",
+    "ask.f0": "Do I need to code?",
+    "ask.a0": "No. Follow the setup guide once, then paste a question into your connected AI assistant.",
+    "ask.f1": "Can I try it for free?",
+    "ask.a1": "You can try supported single-channel searches without an account. Full research requires a SignalDig account. Check your available credits before running a large comparison.",
+    "ask.f2": "How reliable are the numbers?",
+    "ask.a2": "Traffic and keyword metrics are estimates. Google Trends shows relative interest. Ask for dates, markets and original links, and treat missing data as unknown.",
     "nav.blog": "Blog",
     "nav.install": "Install",
-    "nav.workflow": "Workflow",
     "nav.site": "Official Site",
 
-    "hero.title": "Social and SEO research<br />from one Agent Skill",
-    "hero.subtitle": "Research public conversations, keywords, SERPs, trends, competitors, GEO visibility, backlinks, rankings, and traffic through one SignalDig MCP connection.",
-    "hero.btnInstall": "Install the Skill",
-    "hero.btnAiSetup": "AI one-click setup",
-    "hero.btnDownload": "Latest release",
 
-    "userType.title": "Choose Your Installation Method",
-    "userType.subtitle": "Pick the path that matches your client. AI one-click and marketplace installs are usually fastest; terminal and ZIP are for manual control.",
+    "userType.title": "Connect your AI assistant",
+    "userType.subtitle": "New to SignalDig? Start with the guided setup. If you already use a skill marketplace, choose it below.",
     "userType.ai.kicker": "Recommended",
-    "userType.ai.title": "AI one-click setup",
+    "userType.ai.title": "Guided setup",
     "userType.ai.desc": "Generate an API key on signaldig.com, let your AI configure MCP, then install the Skill.",
     "userType.ai.feature1": "Works with Codex, Claude, Cursor, Grok, WorkBuddy and more",
     "userType.ai.feature2": "Copy-ready prompts — no guesswork",
     "userType.ai.feature3": "Includes MCP connection check",
-    "userType.ai.cta": "Open AI one-click setup →",
+    "userType.ai.cta": "Open guided setup →",
     "userType.market.title": "ClawHub / WorkBuddy",
     "userType.market.desc": "Install research-growth-signals from a Skill marketplace without cloning the repo.",
     "userType.market.feature1": "ClawHub: open and install research-growth-signals",
@@ -38,33 +142,7 @@ const I18N = {
     "userType.nondev.feature3": "No terminal commands",
     "userType.btnSelect": "Select This Method",
 
-    "workflow.title": "How a research request runs",
-    "workflow.subtitle": "The same tool submits the request and reads the result. A single analysis ID keeps the run traceable.",
-    "workflow.step1.title": "Submit research",
-    "workflow.step1.desc": "The Skill selects Social or SEO, sends the smallest useful scope, and stores the returned analysis ID.",
-    "workflow.step2.title": "Poll the result",
-    "workflow.step2.desc": "It checks that same analysis ID until the run completes. Slow work is not submitted twice.",
-    "workflow.step3.title": "Read the evidence",
-    "workflow.step3.desc": "The answer includes the actual coverage, source links, gaps, and analysis ID. Missing data stays unknown rather than becoming a guessed value.",
 
-    "features.title": "What data you get after connecting",
-    "features.subtitle": "The Skill routes natural-language research through one SignalDig MCP connection. Below is the data currently available — platforms, returned fields, and research tasks.",
-    "features.coverage.title": "Data sources available now",
-    "features.coverage.intro": "Public and licensed market data currently returned by the service. Coverage depends on the query and source availability.",
-    "features.coverage.search.label": "Search",
-    "features.coverage.search.data": "Monthly keyword demand and related terms, Google Trends relative interest, and current Google or Bing SERPs.",
-    "features.coverage.ai.label": "AI search",
-    "features.coverage.ai.data": "Google AI Mode results, brand or domain mentions, cited pages, and current visibility metrics.",
-    "features.coverage.web.label": "Websites and backlinks",
-    "features.coverage.web.platforms": "Public websites · Backlink index",
-    "features.coverage.web.data": "Website pages, referring domains, source pages, and backlink details available for the requested target.",
-    "features.coverage.social.label": "Social and content",
-    "features.coverage.social.data": "Public posts, articles, profiles, trends, plus YouTube videos, channels, and comments with available engagement metrics.",
-    "features.s1.title": "Public social research",
-    "features.s1.desc": "Find public topic discussions on X, Reddit, Xiaohongshu, Zhihu, and Threads without widening the requested platform or topic.",
-    "features.s2.title": "SEO research",
-    "features.s2.desc": "Check keyword demand, SERPs, trends, competitors, GEO visibility, backlinks, ranked keywords, and traffic evidence.",
-    "features.cta": "See full data catalog on signaldig.com →",
 
     "install.market.title": "Install from ClawHub or WorkBuddy",
     "install.market.subtitle": "Marketplace installs put <code>research-growth-signals</code> into the client without cloning this repo. You still need a SignalDig MCP connection and API key.",
@@ -139,26 +217,130 @@ const I18N = {
     "footer.site": "Official site: signaldig.com"
   },
   zh: {
+    "ask.tag": "调研提示词库",
+    "ask.title": "下一个产品，<br>做什么好？",
+    "ask.intro": "用 31 个 AI 提示词，从真实讨论中找产品需求，从竞品流量中找增长机会，从用户提问中找内容选题。",
+    "ask.view": "浏览提示词 ↓",
+    "ask.start": "开始使用",
+    "ask.try": "试试这样问",
+    "ask.p0": "在 Reddit 和 X 上找找大家反复抱怨的手工操作。挑出三个适合一个人解决的问题，说明大家目前怎么做，附上原帖链接。",
+    "ask.copy": "复制提示词",
+    "ask.paste": "请 AI 先检查 SignalDig 连接。",
+    "ask.setup": "接入 SignalDig",
+    "ask.help": "点击 ChatGPT 或 Grok 打开提示词。如果没有自动填入，请复制后粘贴。",
+    "ask.guard": "调研前，请先检查当前助手是否已安装 SignalDig 技能（如可检查），并通过工具发现确认本次对话能访问所需的 SignalDig MCP 工具。如果缺少配置或无法确认连接，请先引导我打开 {url} 并等待接入完成。不要让我在对话中发送密钥。连接成功后只用 SignalDig 调研，缺少的数据请明确说明。",
+    "ask.choose": "你想了解什么？",
+    "ask.group0": "寻找产品机会",
+    "ask.group1": "提升搜索流量",
+    "ask.group2": "策划社媒内容",
+    "ask.role0": "创业者、一人公司与独立开发者",
+    "ask.q0": "一个人能做什么产品？",
+    "ask.q1": "没有种子用户，去哪里找需求？",
+    "ask.p1": "我还没有用户。帮我在小红书和知乎找同时管理多个社媒账号的人发出的求助，按他们想完成的任务分类，保留求助原话和链接。",
+    "ask.q2": "搜索结果还没解决哪些问题？",
+    "ask.p2": "搜索 Reddit comment analysis，对比 Google 前十条结果和相关问题。哪些任务看起来缺少好用的工具？列出需要亲自试用才能确认的地方。",
+    "ask.more0": "更多问题（7）",
+    "ask.q3": "从评论里能发现哪些功能需求？",
+    "ask.p3": "找三条介绍社媒定时发布工具的 YouTube 测评，阅读公开评论，整理在不同视频下重复出现的功能请求，附上链接。",
+    "ask.q4": "哪些人真的愿意付费？",
+    "ask.p4": "找找关于购买 SEO 报告的讨论，把已经付费、明确说出预算和只想免费使用的人分开。每类给一个能找到的真实例子。",
+    "ask.q5": "有没有更轻量的替代产品机会？",
+    "ask.p5": "在 Reddit 查找关于 Semrush 和 Ahrefs 价格的讨论。用户取消订阅后仍然需要完成哪一件事？附上原帖，把推测单独列出。",
+    "ask.q6": "小红书海外分析工具值得做吗？",
+    "ask.p6": "我想为美国创作者做小红书数据分析工具。结合搜索需求、趋势和公开讨论，各举出最有力的支持证据和反对证据。",
+    "ask.q7": "需求能持续多久？",
+    "ask.p7": "对比美国市场 RedNote analytics 过去 7 天、90 天和 12 个月的搜索趋势，找出反复出现的需求，再用同期讨论解释可能的原因。",
+    "ask.q8": "第一版应该先做哪些功能？",
+    "ask.p8": "针对社媒报告工具，对比用户反复投诉的问题和竞品已有功能，选出第一版最值得解决的三个任务，说明哪些可以以后再做。",
+    "ask.q9": "第一批用户在哪里？",
+    "ask.p9": "查找有人询问如何对比社媒账号的 Reddit 社区和 X 公开讨论。附上近期帖子链接，并为每个社区拟一个适合请教用户的问题。",
+    "ask.role1": "SEO 优化与网站增长",
+    "ask.q10": "这个关键词值得做吗？",
+    "ask.p10": "用 Semrush 查询 RedNote analytics 在美国的月搜索量、排名难度和点击成本，结合 Google Trends 和排名靠前的页面，判断 signaldig.com 是否值得专门做一页。",
+    "ask.q11": "竞品的流量从哪里来？",
+    "ask.p11": "找出 signaldig.com 的三个搜索竞品，用 Similarweb 对比近三个月的预估访问量、主要国家和渠道占比。哪些网站最依赖自然搜索？",
+    "ask.q12": "竞品靠哪些关键词获客？",
+    "ask.p12": "用 SpyFu 查找竞品的自然排名词、落地页和预估点击量，排除品牌词。用 Semrush 核对候选词的搜索量和难度，挑出适合 signaldig.com 的词。",
+    "ask.more1": "更多问题（8）",
+    "ask.q13": "哪些长尾词竞争相对小？",
+    "ask.p13": "从 Google 自动补全和相关搜索拓展 social media analytics，核对美国市场的搜索量和难度，挑出五个需求明确、竞争相对小的词。",
+    "ask.q14": "我的网站还缺哪些页面？",
+    "ask.p14": "对比 signaldig.com 和两个竞品的排名词，按搜索目的归类。列出竞品有排名、我们在本次样本中未出现的非品牌词。",
+    "ask.q15": "搜索这个词的人到底想要什么？",
+    "ask.p15": "把 Google 搜索 Xiaohongshu analytics 的前十条结果按工具、教程、对比和报告分类。哪一类最多？还有哪些问题没回答？",
+    "ask.q16": "应该写文章还是做免费工具？",
+    "ask.p16": "对比 Reddit analytics 和 Reddit engagement calculator 的搜索结果，分别推荐页面形式，并说明访客打开页面后最想完成什么。",
+    "ask.q17": "哪些新词正在增长？",
+    "ask.p17": "查看过去 30 天 AI SEO 的热门和上升查询，保留月搜索量很低却有增长迹象的词，再逐个核对搜索趋势。",
+    "ask.q18": "去哪找合适的外链机会？",
+    "ask.p18": "查看 signaldig.com 竞品的外链来源，筛选相关资源目录和教程，列出引用页面以及我们可以补充的有用资料。",
+    "ask.q19": "AI 搜索推荐了哪些品牌？",
+    "ask.p19": "查看 AI 回答社媒分析工具相关问题时提到了哪些品牌、引用了哪些页面。有没有提到 SignalDig？我们还缺哪些有说服力的内容？",
+    "ask.q20": "接下来一个月先做什么？",
+    "ask.p20": "为 signaldig.com 制定 30 天的增长计划。结合需求证据、投入和潜在价值，排序旧页面更新、新工具和新文章。",
+    "ask.role2": "社媒运营与内容创作者",
+    "ask.q21": "最近有哪些热点值得跟进？",
+    "ask.p21": "查找最近 7 天 Reddit、X 和小红书上关于 AI 工具的热门讨论，按平台列出用户在问什么、哪些话题值得跟进，并附原帖链接。",
+    "ask.q22": "热门账号为什么受欢迎？",
+    "ask.p22": "先向我要一个小红书账号主页链接，再分析最近最多 20 篇笔记。比较选题、标题、发布频率和互动表现，找出值得尝试的做法。",
+    "ask.q23": "下周每天发什么？",
+    "ask.p23": "根据小红书和知乎上关于独立开发的近期问题，安排一周的内容。每天给一个标题、一个切入点和一条选题来源。",
+    "ask.more2": "更多问题（7）",
+    "ask.q24": "哪些内容更容易被收藏？",
+    "ask.p24": "对比小红书上介绍 AI 效率工具的笔记，把点赞、收藏和评论分开看。高收藏笔记在选题和内容结构上有什么共同点？",
+    "ask.q25": "有哪些账号值得对标？",
+    "ask.p25": "找出经常在小红书测评 AI 工具的创作者，根据主题相关性和近期互动表现推荐三个账号，每个账号附一篇代表作。",
+    "ask.q26": "评论区里藏着哪些选题？",
+    "ask.p26": "阅读最近介绍 SEO 工具的 YouTube 视频评论，归纳重复出现的问题，把五个尚未充分回答的问题改成视频选题。",
+    "ask.q27": "竞品怎么安排内容？",
+    "ask.p27": "先向我要三个 Instagram 账号，比较近期主题、发布节奏和各账号内部的互动表现。建议我下一篇内容尝试一个具体变化。",
+    "ask.q28": "哪些话题适合跨平台创作？",
+    "ask.p28": "对比 X、Reddit、知乎和小红书关于一人公司的讨论，找出在一个平台反响好、另一个平台样本中较少出现的话题，说明样本限制。",
+    "ask.q29": "大家怎么评价我的品牌？",
+    "ask.p29": "在 Reddit 和 X 查找 SignalDig 的公开讨论，把好评、抱怨和疑问分开，附上原帖，并标出可能只是同名的结果。",
+    "ask.q30": "海外热点怎样变成本地选题？",
+    "ask.p30": "在 Reddit 和 X 查找小红书读者可能感兴趣的 AI 工具话题，给出三个适合中文读者的切入点，说明需要调整哪些背景和表达。",
+    "ask.data": "数据从哪里来？",
+    "ask.name0": "Similarweb",
+    "ask.source0": "对比竞品网站的预估访问量、流量来源和主要访问国家。",
+    "ask.name1": "SpyFu",
+    "ask.source1": "查找竞品的自然排名关键词、排名变化和对应的落地页。",
+    "ask.name2": "Semrush",
+    "ask.source2": "核对关键词的月搜索量、排名难度和广告点击成本。",
+    "ask.name3": "Google Trends",
+    "ask.source3": "比较不同时段的搜索热度，发现热门搜索词和热度上升的搜索词。",
+    "ask.name4": "Google & Bing",
+    "ask.source4": "查看搜索结果，通过 Google 自动补全、相关搜索和常见问题发现长尾词。",
+    "ask.name5": "Reddit · X · Threads",
+    "ask.source5": "查找公开讨论、反复出现的痛点和寻找替代产品的需求。",
+    "ask.name6": "小红书 · 知乎",
+    "ask.source6": "分析小红书笔记和账号，了解知乎用户在问什么、怎样解决问题。",
+    "ask.name7": "YouTube · Instagram",
+    "ask.source7": "从视频、帖子和公开评论中挖掘内容选题。",
+    "ask.name8": "TikTok · 抖音 · Quora",
+    "ask.source8": "追踪短视频热点，了解 Quora 用户关心的问题。",
+    "ask.all": "查看全部数据来源 →",
+    "ask.faq": "常见问题",
+    "ask.f0": "需要会编程吗？",
+    "ask.a0": "不需要。按照接入指南完成首次设置后，把问题粘贴到已连接的 AI 助手即可。",
+    "ask.f1": "可以免费试用吗？",
+    "ask.a1": "部分单渠道搜索可匿名试用。完整调研需要连接 SignalDig 账号。对比多个网站前，请查看账号可用额度。",
+    "ask.f2": "这些数据怎么看？",
+    "ask.a2": "网站流量和关键词指标是估算值，Google Trends 反映相对热度。建议核对时间、市场和原始链接，缺少数据不代表没有需求。",
     "nav.blog": "指南",
     "nav.install": "安装",
-    "nav.workflow": "工作流程",
     "nav.site": "官方网站",
 
-    "hero.title": "一个 Agent Skill<br />完成 Social 与 SEO 研究",
-    "hero.subtitle": "通过一个 SignalDig MCP 连接，查询公开社媒讨论、关键词、SERP、趋势、竞品、GEO 可见度、外链、排名与流量证据。",
-    "hero.btnInstall": "安装 Skill",
-    "hero.btnAiSetup": "AI 一键接入",
-    "hero.btnDownload": "最新版本",
 
-    "userType.title": "选择安装方式",
-    "userType.subtitle": "按你的客户端选择路径。AI 一键接入和商店安装通常最快；终端与 ZIP 适合需要手动控制的场景。",
+    "userType.title": "连接你的 AI 助手",
+    "userType.subtitle": "第一次使用？跟着接入指南操作即可。如果你平时用应用商店安装技能，也可以在下面选择对应的方式。",
     "userType.ai.kicker": "推荐",
-    "userType.ai.title": "AI 一键接入",
+    "userType.ai.title": "接入指南",
     "userType.ai.desc": "在 signaldig.com 生成 API Key，让 AI 配置 MCP，再安装 Skill。",
     "userType.ai.feature1": "支持 Codex、Claude、Cursor、Grok、WorkBuddy 等",
     "userType.ai.feature2": "可直接复制的提示词，无需猜测步骤",
     "userType.ai.feature3": "含 MCP 连接检查",
-    "userType.ai.cta": "打开 AI 一键接入 →",
+    "userType.ai.cta": "打开 接入指南 →",
     "userType.market.title": "ClawHub / WorkBuddy",
     "userType.market.desc": "从 Skill 商店安装 research-growth-signals，无需克隆仓库。",
     "userType.market.feature1": "ClawHub：打开并安装 research-growth-signals",
@@ -176,33 +358,7 @@ const I18N = {
     "userType.nondev.feature3": "无需终端命令",
     "userType.btnSelect": "选择此方式",
 
-    "workflow.title": "一次研究请求如何运行",
-    "workflow.subtitle": "同一个工具负责提交请求和读取结果，全程沿用同一个 analysis ID。",
-    "workflow.step1.title": "提交研究请求",
-    "workflow.step1.desc": "Skill 判断该用 Social 还是 SEO，只提交完成任务所需的最小范围，并保存返回的 analysis ID。",
-    "workflow.step2.title": "获取研究结果",
-    "workflow.step2.desc": "它使用同一个 analysis ID 查询进度，任务耗时较长时也不会重复提交。",
-    "workflow.step3.title": "查看证据",
-    "workflow.step3.desc": "结果会说明实际覆盖范围、来源链接、缺口与 analysis ID；缺失数据保持未知，不用猜测值补齐。",
 
-    "features.title": "接入之后可以得到哪些数据",
-    "features.subtitle": "Skill 通过一个 SignalDig MCP 连接路由自然语言研究。下面是当前可查询的平台、返回内容与研究任务。",
-    "features.coverage.title": "当前可查询的数据源",
-    "features.coverage.intro": "这里列的是当前接口可返回的公开数据和授权市场数据。具体覆盖取决于查询条件和数据可用性。",
-    "features.coverage.search.label": "搜索",
-    "features.coverage.search.data": "关键词月均搜索量与相关词、Google Trends 相对指数，以及 Google 或 Bing 当前 SERP。",
-    "features.coverage.ai.label": "AI 搜索",
-    "features.coverage.ai.data": "Google AI Mode 结果、品牌或域名提及、被引用页面与当前可见性指标。",
-    "features.coverage.web.label": "网站与外链",
-    "features.coverage.web.platforms": "公开网站 · 外链索引",
-    "features.coverage.web.data": "按查询目标返回可用的网站页面、引用域名、来源页面和外链详情。",
-    "features.coverage.social.label": "社媒与内容",
-    "features.coverage.social.data": "公开帖子、文章、账号资料、趋势，以及 YouTube 视频、频道和评论及可用的互动指标。",
-    "features.s1.title": "公开社媒研究",
-    "features.s1.desc": "查找 X、Reddit、小红书、知乎和 Threads 上的公开话题讨论，不擅自扩大平台或话题范围。",
-    "features.s2.title": "SEO 研究",
-    "features.s2.desc": "查询关键词需求、SERP、趋势、竞品、GEO 可见度、外链、排名关键词和流量证据。",
-    "features.cta": "在 signaldig.com 查看完整数据能力 →",
 
     "install.market.title": "从 ClawHub 或 WorkBuddy 安装",
     "install.market.subtitle": "商店安装会把 <code>research-growth-signals</code> 放进客户端，无需克隆本仓库。你仍需配置 SignalDig MCP 与 API Key。",
@@ -279,6 +435,10 @@ const I18N = {
 };
 
 const LOCALE_HREFS = {
+  "prompt-setup": {
+    en: "https://signaldig.com/agent-setup#connect",
+    zh: "https://signaldig.com/zh/agent-setup#connect",
+  },
   "agent-setup": {
     en: "https://signaldig.com/agent-setup",
     zh: "https://signaldig.com/zh/agent-setup",
@@ -315,6 +475,9 @@ function setLanguage(lang) {
   currentLang = next;
   if (window.LangPref) window.LangPref.setStoredLang(next);
   document.documentElement.lang = next;
+  document.title = next === "zh"
+    ? "31 个 AI 提示词：产品调研、SEO 增长与社媒选题 | SignalDig"
+    : "31 AI Prompts for Product Research, SEO and Social Media | SignalDig";
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
@@ -329,6 +492,7 @@ function setLanguage(lang) {
 
   syncBlogNavLink(next);
   syncLocaleHrefs(next);
+  updatePromptLinks();
   updateOsHint();
 }
 
@@ -338,8 +502,8 @@ const SKILLS = [
     id: "research-growth-signals",
     name: { en: "SignalDig Growth Research", zh: "SignalDig 增长研究" },
     desc: {
-      en: "Route natural-language questions to bounded Social or SEO research through one SignalDig MCP connection.",
-      zh: "通过一个 SignalDig MCP 连接，把自然语言问题路由到有边界的 Social 或 SEO 研究。",
+      en: "Research products, search demand and social conversations with SignalDig.",
+      zh: "用 SignalDig 调研产品需求、搜索趋势和社媒讨论。",
     },
     files: [
       { name: "SKILL.md", type: "file" },
@@ -583,3 +747,81 @@ initTabs();
 initLanguageSwitch();
 initUserTypeSelection();
 bindCopyButtons();
+
+function showTopic() {
+  const groups = document.querySelectorAll(".ask-group");
+  const match = /^#topic-([012])$/.exec(location.hash);
+  const active = document.querySelector('[data-group][aria-current="true"]');
+  const selected = match ? Number(match[1]) : Number(active?.dataset.group || 0);
+  groups.forEach((group, index) => {
+    group.hidden = index !== selected;
+  });
+  document.querySelectorAll("[data-group]").forEach((link, index) => {
+    link.setAttribute("aria-current", String(index === selected));
+  });
+}
+
+document.querySelectorAll("[data-group]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.replaceState(null, "", link.hash);
+    showTopic();
+  });
+});
+window.addEventListener("hashchange", showTopic);
+showTopic();
+
+function researchPrompt(prompt) {
+  const setup = LOCALE_HREFS["prompt-setup"][currentLang];
+  const guard = I18N[currentLang]["ask.guard"].replace("{url}", setup);
+  return guard + "\n\n" + prompt.textContent.trim();
+}
+
+function updatePromptLinks() {
+  for (const button of document.querySelectorAll(".ask-copy")) {
+    const prompt = button.previousElementSibling;
+    const query = encodeURIComponent(researchPrompt(prompt));
+    let links = button.nextElementSibling;
+    if (!links?.classList.contains("ask-destinations")) {
+      links = document.createElement("span");
+      links.className = "ask-destinations";
+      button.after(links);
+    }
+    links.replaceChildren();
+    for (const [name, origin] of [["ChatGPT", "https://chatgpt.com/"], ["Grok", "https://grok.com/"]]) {
+      const link = document.createElement("a");
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.href = origin + "?q=" + query;
+      link.textContent = name;
+      link.setAttribute("aria-label", currentLang === "zh" ? "在 " + name + " 中打开提示词" : "Open prompt in " + name);
+      links.append(link);
+    }
+  }
+}
+
+document.querySelectorAll(".ask-copy").forEach((button) => {
+  let timer;
+  button.addEventListener("click", async () => {
+    const prompt = button.previousElementSibling;
+    const label = button.querySelector("span");
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(researchPrompt(prompt));
+      label.textContent = currentLang === "zh" ? "已复制" : "Copied";
+    } catch {
+      const manual = document.createElement("textarea");
+      manual.className = "ask-manual";
+      manual.readOnly = true;
+      manual.value = researchPrompt(prompt);
+      manual.setAttribute("aria-label", currentLang === "zh" ? "手动复制提示词" : "Copy prompt manually");
+      button.nextElementSibling.after(manual);
+      manual.focus();
+      manual.select();
+      manual.addEventListener("blur", () => manual.remove(), { once: true });
+      label.textContent = currentLang === "zh" ? "请手动复制选中文字" : "Copy selected text";
+    }
+    timer = setTimeout(() => { label.textContent = I18N[currentLang]["ask.copy"]; }, 2000);
+  });
+});

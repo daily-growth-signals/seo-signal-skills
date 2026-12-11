@@ -243,6 +243,101 @@ YouTube is a named Social resource operation. Use the stable `channel_id` return
 
 ## Tool: `research_seo_signals`
 
+### Typed SEO submit
+
+Call `research_seo_signals` with `{"action":"discover"}`. Check client support for
+`scope.queries` and the live `typed_scope_schema`. Combine `formal_research[].typed_query`
+with `typed_only_research[]` by type. The first list currently covers 15 queries and the
+second adds four. Use the live inventory and limits, even if those counts change.
+
+Use one shared `market` and `language`, 1–8 entries (or the advertised lower maximum),
+a unique `key` and exactly one query object per entry. Put inputs inside that object.
+`request` is optional for typed SEO. Never mix `queries` with flat targets or `data_scopes`.
+If typed requests are unavailable, use classic only for supported equivalents. Report any
+unsupported source or time window. Do not replace it silently.
+
+#### Queries available only through scope.queries
+
+Each type below also names its result dataset. Send only necessary options supported by discovery.
+
+| Query and dataset | Required | Optional |
+| --- | --- | --- |
+| `google_autocomplete` | `keyword` (prefix) | `cp` (cursor from 0 through prefix length, default at end) |
+| `google_related_searches` | `keyword` | `location`, `lr`, `cr`, `time`, `date_from`, `date_to`, `sort`, `safe`, `autocorrect`, `filter`, `site`, `exclude_sites`, `filetype`, `device` |
+| `google_trends_related` | `keyword` (one term) | `time_range`, `category`, `property`, `region` |
+| `spyfu_organic_keywords` | `domain` (bare hostname) | `type`, `sort`, `order`, `limit` (1–50), `offset`, `adult` |
+
+Example for signaldig.com. Select only the entries requested and budgeted. Four entries
+count as four queries even in one call. A trailing space in the prefix is intentional.
+
+```json
+{
+  "action": "submit",
+  "scope": {
+    "market": "US",
+    "language": "en",
+    "queries": [
+      {"key":"prefix","google_autocomplete":{"keyword":"RedNote "}},
+      {"key":"questions","google_related_searches":{"keyword":"RedNote analytics","device":"desktop"}},
+      {"key":"growth","google_trends_related":{"keyword":"RedNote analytics","time_range":"past_30_days","property":"web"}},
+      {"key":"rankings","spyfu_organic_keywords":{"domain":"signaldig.com","type":"most_valuable","limit":10}}
+    ]
+  }
+}
+```
+
+#### Trends windows
+
+Use `google_trends` for a timeline and `google_trends_related` for Top and Rising terms.
+Read each type's live `time_range` enum. Common presets include `past_hour`, `past_4_hours`,
+`past_day` (24 hours), `past_7_days`, `past_30_days`, `past_90_days`, `past_12_months`,
+`past_5_years` and `2004_present` (web only). For a single requested window submit just that entry.
+For example, compare recent interest with its longer context for a potential signaldig.com page.
+
+```json
+{"action":"submit","scope":{"market":"US","language":"en","queries":[
+  {"key":"day","google_trends":{"keyword":"RedNote analytics","time_range":"past_day"}},
+  {"key":"quarter","google_trends":{"keyword":"RedNote analytics","time_range":"past_90_days"}}
+]}}
+```
+
+Keep the original timestamp, timezone and sampling interval. Distinguish observed zero from
+missing points. Report the actual window, valid and missing counts and returned limitations.
+An empty or all-null series leaves demand unresolved. Compare direction within each window.
+Separately normalized indices cannot establish an absolute change in searches.
+
+#### Read each accepted query
+
+Map each returned `queries[]` entry by `key` to the requested inputs, `analysis_id`, status
+and `dataset`. For example, if the day query completes and the quarter query returns
+`error`, read the day ID, identify the missing comparison and leave the successful query alone.
+For queued or running entries wait `retry_after_seconds` before polling. A completed entry
+can go directly to results. Keep the two IDs separate even when both datasets are `google_trends`.
+
+```json
+{"action":"get","view":"status","analysis_id":"<accepted-id>"}
+```
+```json
+{"action":"get","view":"results","analysis_id":"<day-id>","dataset":"google_trends"}
+```
+
+For a paged dataset such as `serp_results`, use the next example only after reading the first
+page with the same parameters and no cursor. Require `page.has_more=true` and a fresh
+`page.next_cursor`. Stop on a missing or repeated cursor and report incomplete coverage.
+
+```json
+{"action":"get","view":"results","analysis_id":"<serp-id>","dataset":"serp_results","page_size":10,"result_cursor":"<page.next_cursor>"}
+```
+
+For SpyFu, a returned `next_offset` requests a new slice through a new submit with `offset`.
+It can consume additional budget. Never use an offset as a result cursor.
+
+### Classic SEO submit
+
+Use a non-empty natural-language `request` and the flat fields required by the selected
+`formal_research` entries. Classic requests cannot express typed-only filters or Trends presets.
+
+
 ### SEO market and language by data scope
 
 Formal research requires both `scope.market` (two-letter country code, such as `US` or `GB`) and `scope.language` (research language code, such as `en`, `pt-BR`, or `zh-CN`). Select the evidence family first, then use the table to determine whether these fields change the data returned.
@@ -264,7 +359,7 @@ Free keyword difficulty takes `free_query.market` and `free_query.language` for 
 Require `scope.domain` for domain rank overview, competitor analysis, and GEO visibility. Keyword
 overview, related keywords, SERP, trends, and X recent search can omit it. A supplied domain enables
 target-site match markers in SERP. Use `scope.target` for backlink, ranked-keyword, or traffic research when the target is a
-domain, subdomain, or webpage URL. `domain` and `target` are mutually exclusive. Every formal research submit must
+domain, subdomain, or webpage URL. `domain` and `target` are mutually exclusive. Every classic SEO submit must
 include a non-empty, unique `scope.data_scopes` list. Select the smallest useful evidence set for the
 user's goal; omission is invalid and never means “all.” Interpret intent semantically rather than
 requiring users to name a Dataset or use one of the examples below verbatim.
@@ -362,7 +457,7 @@ For a page-level ranked-keyword, backlink, or traffic request, replace `domain` 
 
 Status uses the same explicit `view="status"` shape as Social. Results use `view="results"` with one SEO Dataset such as `related_keywords` or `serp_results`.
 
-Supported `data_scopes` are:
+Classic `data_scopes` are:
 
 - `keyword_overview`
 - `domain_rank_overview`
@@ -376,6 +471,9 @@ Supported `data_scopes` are:
 - `backlink_analysis`
 - `ranked_keywords`
 - `bulk_traffic_estimation`
+- `semrush_keywords`
+- `semrush_overview`
+- `similarweb_overview`
 
 Do not submit `bulk_pages_summary` to the unified Tool. It is not a public Dataset in this contract.
 
@@ -482,7 +580,10 @@ indicates no data for the submitted query. Missing numeric fields are unknown.
 - Each results call reads one page. `page_size` is an upper bound and a short page can still have a next cursor. For a request to read `N` more pages, stop after `N` or when `page.has_more=false`, whichever comes first. After reaching the page budget, report whether more results remain. Aggregate SEO datasets return one record without a continuation cursor.
 - Keep one dataset, the same ordered analysis IDs, and the exact returned cursor for each paginated read. Never invent continuations or silently replace a rejected dataset with a different evidence family. Explain the limitation or ask which supported evidence family the user wants.
 - If the live schema supports `action="discover"`, use it to confirm a query, its fields, or the result dataset when needed. The anonymous directory does not require an installation credential. Free search submission still requires one, and formal research requires an authorized account.
-- If the MCP tool returns `isError: true`, read the correction in text `content` and any available structured details. Retry a corrected submit once only when the tool confirms the original was not executed and the correction preserves the requested source, target, filters, and budget. If a required business input is still unknown, ask only for that input.
+- Inspect `isError`, individual query errors and terminal failures. Use `category`, `reason`, `field`, `message`, `next_action`, `retryable` and `retry_after_seconds` when present. Older responses may omit fields. Explain the remedy in plain language and never expose raw diagnostics.
+- For a confirmed input error, correct only the identified field. Retry a rejected entry once only if no work was accepted for it and the correction stays within scope and budget. On an ambiguous timeout, check for an accepted ID before any new submit.
+- For a read error, retain the ID, dataset and cursor. If retryable, wait the advertised interval and retry the same get within the deadline. Stop on persistent failure and retain the ID for resumption. For invalid IDs or cursors recover the original handle or last valid page first.
+- For upstream unavailability, preserve available results and report the affected source. Never infer bad user input from an upstream failure. Do not auto-refresh or resubmit a failed analysis. For authentication or quota errors, stop and explain the required next step.
 - On a deadline, return the analysis ID and status so polling can resume without submitting again. On partial completion, preserve evidence and identify gaps. Empty results are a coverage limitation. For a failed analysis, explain that it could not complete and avoid speculation about hidden causes.
 
 ## Public Response

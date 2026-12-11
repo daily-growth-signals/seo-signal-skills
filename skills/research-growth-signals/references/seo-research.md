@@ -10,10 +10,27 @@ Choose the SEO operation before submitting. Follow the matching call sequence in
 `analysis_id` on the same connection and read the dataset mapped to the submitted scope. Free keyword
 difficulty is opt-in and includes the free operation on every read.
 
-For `operation="research"`, translate the user's request into the live
-`research_seo_signals` schema:
+## Choose the protocol and evidence
 
-- `request`: a required, non-empty natural-language research goal on every submit, including retries and single-scope requests.
+Use [typed SEO submit](mcp-contract.md#typed-seo-submit) when the client and discovery
+support the requested query. Keep each keyword, domain or target inside its query object.
+The four sources below require `scope.queries`. See the contract for parameters, examples
+and [independent result reads](mcp-contract.md#read-each-accepted-query).
+
+- When discovery lists `spyfu_organic_keywords`, use it for a bounded domain ranking list. It takes a domain and optional ranking filters, ordering and offset controls. Use ranking URLs and position changes for competitor gaps. Treat clicks as estimates. Read the same-named dataset.
+- When discovery lists `google_trends_related`, use it to expand a keyword with Top and Rising queries for the selected window, market and search property. Top is relative interest. Rising is growth, which can include Breakout. Read the same-named dataset.
+- When discovery lists `google_autocomplete`, use it for a search prefix and optional cursor position. Preserve trailing spaces, market, interface language and suggestion type. Relevance is an ordering signal, not search volume.
+- When discovery lists `google_related_searches`, use it to collect suggestions, related searches, and People Also Ask from a query. Preserve the distinction between these groups. Use the search filters defined by discovery and read the same-named dataset.
+
+For a keyword demand assessment, get monthly volume, KD and CPC in USD from the exact
+`semrush_keywords` match in the requested database. Do not add synonym volumes. If volume
+is low, zero or missing, check the same term and market on a [Trends timeline](mcp-contract.md#trends-windows)
+before judging demand. Use SERP results to distinguish guides, tools and product pages.
+Respect single-source requests and flag any unanswered demand question.
+
+## Classic SEO fields
+
+- `request`: a required, non-empty natural-language research goal on every classic SEO submit, including retries and single-scope requests.
 - `scope.market` and `scope.language`: required for formal submits. Check the [market and language table](mcp-contract.md#seo-market-and-language-by-data-scope) before promising country-specific results.
 - `scope.keyword`: required by the current formal schema except for `geo_score`, `semrush_overview`, and `similarweb_overview`. It is also required alongside `target` for target-level scopes. If the user gives only a target and a keyword is required, ask for the missing input rather than inventing one.
 - Require `scope.domain` for domain rank overview, competitor analysis, GEO visibility, and Geo Score.
@@ -21,7 +38,7 @@ For `operation="research"`, translate the user's request into the live
   supplied a relevant site. In SERP, a supplied domain enables target-site match markers.
 - When the user asks only for SERP, submit `scope.data_scopes: ["serp"]` and read `serp_results`.
 - Use `scope.target` for backlink analysis, ranked-keyword inventory, or traffic estimation when the target is a domain, subdomain, or webpage URL. Do not send both `domain` and `target`.
-- `scope.data_scopes`: required, explicit, non-empty, unique, and limited to the smallest useful evidence set supported by the user's goal.
+- For classic submit, provide an explicit, non-empty, unique `scope.data_scopes` list. Select only the evidence needed for the user's goal.
 - `scope.search_engine`: set only from the user's explicit engine choice; otherwise use the service default.
 - `research_depth`: default `standard`.
 - `refresh`: normally `false`.
@@ -32,8 +49,7 @@ Use the [scope and dataset mapping](mcp-contract.md#tool-research_seo_signals). 
 
 ### Semrush and Similarweb
 
-When the user names Semrush or Similarweb, use the matching scope on the authenticated
-`research_seo_signals` tool with `operation="research"`.
+Use the matching query on the authenticated `research_seo_signals` tool. The table shows classic submissions. For typed SEO put the listed input inside the query object.
 
 | User request | Only value in `scope.data_scopes` | Target |
 | --- | --- | --- |
