@@ -1,6 +1,6 @@
 # Social Resource Retrieval
 
-[X and Xiaohongshu entities](#social-entity-retrieval) · [Douyin](#douyin) · [Quora](#quora) · [TikTok](#tiktok) · [Zhihu](#zhihu) · [Zhihu and Xiaohongshu auxiliary data](#zhihu-and-xiaohongshu-auxiliary-data) · [Threads](#threads) · [YouTube](#youtube) · [Instagram](#instagram)
+[X and Xiaohongshu entities](#social-entity-retrieval) · [Xiaohongshu notes and comments](#xiaohongshu-notes-and-comments) · [Douyin](#douyin) · [Quora](#quora) · [TikTok](#tiktok) · [Zhihu](#zhihu) · [Zhihu and Xiaohongshu auxiliary data](#zhihu-and-xiaohongshu-auxiliary-data) · [Threads](#threads) · [YouTube](#youtube) · [Instagram](#instagram)
 
 ## Social Entity Retrieval
 
@@ -28,6 +28,14 @@ with topic-search `scope` or `search` fields:
 ## Unified Social Resource Retrieval
 
 Submit these through `research_social_signals` with the named `operation`, the smallest matching `target`, and no topic `scope`, `search`, or result budget. Poll the returned `analysis_id`, then read `dataset="social_resources"`.
+
+### Xiaohongshu notes and comments
+
+Use a 24-character hexadecimal note ID supplied by the user or found in a trusted note result. Both operations require `target.note_id` and return the `social_resources` dataset.
+
+- For note text, author, images and engagement counts, submit `xiaohongshu_note_detail`.
+- For one page of comments and any included replies, submit `xiaohongshu_note_comments`. Omit `target.comment_cursor` on the first request. The default `target.comment_sort` is `latest_v2`; use `like_count` for most-liked comments. Read comments directly when requested, even if the note detail reports zero comments.
+- If the resource's `data.has_more` is true and another page is needed, submit the same operation, note ID and sort with `data.cursor` unchanged in `target.comment_cursor`. Poll the new analysis ID. Stop when `has_more` is false.
 
 ### Douyin
 

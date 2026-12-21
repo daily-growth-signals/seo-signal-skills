@@ -199,6 +199,8 @@ Submit these through `research_social_signals`. They return an `analysis_id`, us
 | `zhihu_hot_list` | Optional integer `limit`; boolean `desktop` | None |
 | `zhihu_hot_recommend` | Optional integer `offset`, integer `page_number`, and `session_token` | Reuse returned paging values unchanged |
 | `zhihu_preset_search` | No target required | None |
+| `xiaohongshu_note_detail` | Required `target.note_id` (24 hexadecimal characters) | None |
+| `xiaohongshu_note_comments` | Required `target.note_id`; optional `target.comment_sort` (`latest_v2`, `like_count`, or `default`) and `target.comment_cursor` | When `data.has_more` is true, pass `data.cursor` unchanged as `target.comment_cursor` with the same note ID and sort |
 | `xiaohongshu_search_suggestions` | `target.keyword`; empty string requests popular recommendations | None |
 | `youtube_search` | `target.keyword`; named-country `target.country_code`; optional `language_code`, `page_number`. See the Skill's YouTube section. | Select one page by number |
 | `youtube_channel_search` | `target.keyword` or returned `continuation_token` | Reuse returned token |
