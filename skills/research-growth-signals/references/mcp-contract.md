@@ -249,8 +249,7 @@ YouTube is a named Social resource operation. Use the stable `channel_id` return
 
 Call `research_seo_signals` with `{"action":"discover"}`. Check client support for
 `scope.queries` and the live `typed_scope_schema`. Combine `formal_research[].typed_query`
-with `typed_only_research[]` by type. The first list currently covers 15 queries and the
-second adds four. Use the live inventory and limits, even if those counts change.
+with `typed_only_research[]` by type. Use the live inventory and limits for both lists.
 
 Use one shared `market` and `language`, 1–8 entries (or the advertised lower maximum),
 a unique `key` and exactly one query object per entry. Put inputs inside that object.
@@ -264,10 +263,19 @@ Each type below also names its result dataset. Send only necessary options suppo
 
 | Query and dataset | Required | Optional |
 | --- | --- | --- |
+| `bing_keyword_suggestions` | `keyword` | Omit the shared locale for Bing’s default, or supply both `scope.market` and `scope.language` |
 | `google_autocomplete` | `keyword` (prefix) | `cp` (cursor from 0 through prefix length, default at end) |
 | `google_related_searches` | `keyword` | `location`, `lr`, `cr`, `time`, `date_from`, `date_to`, `sort`, `safe`, `autocorrect`, `filter`, `site`, `exclude_sites`, `filetype`, `device` |
 | `google_trends_related` | `keyword` (one term) | `time_range`, `category`, `property`, `region` |
 | `spyfu_organic_keywords` | `domain` (bare hostname) | `type`, `sort`, `order`, `limit` (1–50), `offset`, `adult` |
+
+To get Bing suggestions for “web scraping tools” in the default market, submit:
+
+```json
+{"action":"submit","scope":{"queries":[{"key":"ideas","bing_keyword_suggestions":{"keyword":"web scraping tools"}}]}}
+```
+
+Read the resulting `analysis_id` with `dataset="bing_keyword_suggestions"`. The response contains the query, market and ordered keyword strings in one record.
 
 Example for signaldig.com. Select only the entries requested and budgeted. Four entries
 count as four queries even in one call. A trailing space in the prefix is intentional.
@@ -342,7 +350,7 @@ Use a non-empty natural-language `request` and the flat fields required by the s
 
 ### SEO market and language by data scope
 
-Formal research requires both `scope.market` (two-letter country code, such as `US` or `GB`) and `scope.language` (research language code, such as `en`, `pt-BR`, or `zh-CN`). Select the evidence family first, then use the table to determine whether these fields change the data returned.
+Bing web search and Bing keyword suggestions can use the default market when every query is one of these two types. Other formal research requires both `scope.market` (two-letter country code, such as `US` or `GB`) and `scope.language` (research language code, such as `en`, `pt-BR`, or `zh-CN`). Select the evidence family first, then use the table to determine whether these fields change the data returned.
 
 | `scope.data_scopes` entry | Country or region behavior | Language behavior |
 | --- | --- | --- |

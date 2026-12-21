@@ -14,11 +14,12 @@ difficulty is opt-in and includes the free operation on every read.
 
 Use [typed SEO submit](mcp-contract.md#typed-seo-submit) when the client and discovery
 support the requested query. Keep each keyword, domain or target inside its query object.
-The four sources below require `scope.queries`. See the contract for parameters, examples
+The queries below require `scope.queries`. See the contract for parameters, examples
 and [independent result reads](mcp-contract.md#read-each-accepted-query).
 
 - When discovery lists `spyfu_organic_keywords`, use it for a bounded domain ranking list. It takes a domain and optional ranking filters, ordering and offset controls. Use ranking URLs and position changes for competitor gaps. Treat clicks as estimates. Read the same-named dataset.
 - When discovery lists `google_trends_related`, use it to expand a keyword with Top and Rising queries for the selected window, market and search property. Top is relative interest. Rising is growth, which can include Breakout. Read the same-named dataset.
+- Use `bing_keyword_suggestions` to expand one seed keyword. Omit both locale fields for Bing’s default market, or supply a supported country and language pair. Read the `keywords` list in its original order. An empty list means the lookup returned no suggestions. Search volume and web rankings require separate evidence.
 - When discovery lists `google_autocomplete`, use it for a search prefix and optional cursor position. Preserve trailing spaces, market, interface language and suggestion type. Relevance is an ordering signal, not search volume.
 - When discovery lists `google_related_searches`, use it to collect suggestions, related searches, and People Also Ask from a query. Preserve the distinction between these groups. Use the search filters defined by discovery and read the same-named dataset.
 
@@ -31,7 +32,7 @@ Respect single-source requests and flag any unanswered demand question.
 ## Classic SEO fields
 
 - `request`: a required, non-empty natural-language research goal on every classic SEO submit, including retries and single-scope requests.
-- `scope.market` and `scope.language`: required for formal submits. Check the [market and language table](mcp-contract.md#seo-market-and-language-by-data-scope) before promising country-specific results.
+- `scope.market` and `scope.language`: optional for a Bing-only SERP submit; supply both for other classic submissions. Bing keyword suggestions use the typed submission described above. Check the [market and language table](mcp-contract.md#seo-market-and-language-by-data-scope) before promising country-specific results.
 - `scope.keyword`: required by the current formal schema except for `geo_score`, `semrush_overview`, and `similarweb_overview`. It is also required alongside `target` for target-level scopes. If the user gives only a target and a keyword is required, ask for the missing input rather than inventing one.
 - Require `scope.domain` for domain rank overview, competitor analysis, GEO visibility, and Geo Score.
   For keyword overview, related keywords, SERP, trends, and X recent search, omit it unless the user

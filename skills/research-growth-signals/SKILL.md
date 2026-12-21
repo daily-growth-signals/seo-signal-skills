@@ -1,14 +1,14 @@
 ---
 name: research-growth-signals
-description: Use for public social posts, profiles, discussions and trends, or SEO keywords, SERPs, competitors, GEO, backlinks, rankings, Semrush metrics, Similarweb traffic, and other website evidence via SignalDig.
+description: Use for public social posts, profiles, discussions and trends, or SEO keywords, Bing keyword suggestions, SERPs, competitors, GEO, backlinks, rankings, Semrush metrics, Similarweb traffic, and other website evidence via SignalDig.
 slug: research-growth-signals
 displayName: SignalDig Growth Research
-version: 2.5.0
+version: 2.6.0
 summary: Retrieve traceable public social and SEO signals through SignalDig's unified research tools.
 tags: [seo, social, mcp, signaldig, research]
 license: MIT
 metadata:
-  version: "2.5.0"
+  version: "2.6.0"
   homepage: "https://signaldig.com/"
 ---
 
