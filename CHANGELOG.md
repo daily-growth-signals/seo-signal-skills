@@ -4,6 +4,12 @@
 
 ### Changes
 
+- To be added.
+
+## [2.6.0] - 2026-12-21
+
+### Changes
+
 - Find Bing keyword suggestions for a seed phrase in a supported market.
 
 ## [2.5.0] - 2026-12-21
