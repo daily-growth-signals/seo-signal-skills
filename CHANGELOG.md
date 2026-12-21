@@ -4,6 +4,12 @@
 
 ### Changes
 
+- To be added.
+
+## [2.5.0] - 2026-12-21
+
+### Changes
+
 - Read an individual Xiaohongshu note and its engagement counts, or browse its comments page by page.
 
 ## [2.4.0] - 2026-12-11
