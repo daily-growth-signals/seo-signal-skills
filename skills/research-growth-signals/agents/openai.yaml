@@ -1,6 +1,6 @@
 interface:
   display_name: "SignalDig Growth Research"
-  short_description: "Research social signals, Bing suggestions, and SEO metrics"
+  short_description: "Find creators and research social signals and SEO metrics"
   brand_color: "#6366F1"
   default_prompt: "Use $research-growth-signals to research my question with the smallest useful Social or SEO evidence scope, check available queries, and report evidence and gaps for each accepted analysis."
 dependencies:

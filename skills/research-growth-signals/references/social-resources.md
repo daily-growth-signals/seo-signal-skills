@@ -1,6 +1,6 @@
 # Social Resource Retrieval
 
-[X and Xiaohongshu entities](#social-entity-retrieval) · [Xiaohongshu notes and comments](#xiaohongshu-notes-and-comments) · [Douyin](#douyin) · [Quora](#quora) · [TikTok](#tiktok) · [Zhihu](#zhihu) · [Zhihu and Xiaohongshu auxiliary data](#zhihu-and-xiaohongshu-auxiliary-data) · [Threads](#threads) · [YouTube](#youtube) · [Instagram](#instagram)
+[Account search and lookup](#account-search-and-lookup) · [X and Xiaohongshu entities](#social-entity-retrieval) · [Xiaohongshu notes and comments](#xiaohongshu-notes-and-comments) · [Douyin](#douyin) · [Quora](#quora) · [TikTok](#tiktok) · [Zhihu](#zhihu) · [Zhihu and Xiaohongshu auxiliary data](#zhihu-and-xiaohongshu-auxiliary-data) · [Threads](#threads) · [YouTube](#youtube) · [Instagram](#instagram)
 
 ## Social Entity Retrieval
 
@@ -18,7 +18,7 @@ with topic-search `scope` or `search` fields:
   returns a new `analysis_id`; it does not continue a `user_account_post` task.
 - Keep `request` as the short natural-language retrieval goal. Do not send `scope`, `search`,
   `result_budget`, or `max_results` for these three entity operations.
-- Read the returned `analysis_id` with the same tool and explicit status/results protocol. X
+- Read the returned `analysis_id` with the same tool and explicit status/results protocol. X post
   details and Xiaohongshu user posts use `social_posts`; Xiaohongshu account results can be read
   from `social_profiles` and `social_posts` using separate result reads with the same analysis ID.
 - If the user asks only for a profile or only for user posts, do not silently request the
@@ -28,6 +28,24 @@ with topic-search `scope` or `search` fields:
 ## Unified Social Resource Retrieval
 
 Submit these through `research_social_signals` with the named `operation`, the smallest matching `target`, and no topic `scope`, `search`, or result budget. Poll the returned `analysis_id`, then read `dataset="social_resources"`.
+
+### Account search and lookup
+
+For direct creator searches, submit one named operation per requested platform. Use the [account request examples](mcp-contract.md#account-request-examples) and read `social_resources`. Keep account search separate from profile lookup. A search-only request ends with the search results. Do not automatically fetch details, search posts, or expand the platform list to fill gaps.
+
+| Platform | Search operation | Keyword field | Accounts in each resource |
+| --- | --- | --- | --- |
+| X | `x_user_search` | `target.keyword` (name or handle) | `data.users` |
+| Xiaohongshu | `xiaohongshu_user_search` | `target.keyword` | `data.users` |
+| Instagram | `instagram_search_users` | `target.keyword` | `data.users` |
+| Douyin | `douyin_user_search` | `target.douyin_keyword` | `data.items` |
+| TikTok | `tiktok_user_search` | `target.tiktok_keyword` | `data.items` |
+| YouTube | `youtube_channel_search` | `target.keyword` | `data.channels` |
+
+- Count individual accounts, deduplicate within each platform by stable ID, and use the returned `profile_url` for the account link. YouTube can also supply `channel_url`. Keep X's `url` as the user's website. Never substitute an avatar or external website for a missing profile link.
+- For known X accounts, use `x_user_profile` for one or `x_users_lookup` for a batch. Both return `data.users`. Match by ID or username, report missing matches and any `data.error_count`, and retain successful rows. Read `public_metrics.followers_count` on users and `author.followers_count` on posts when present.
+- For Xiaohongshu, use the returned `id` for a requested account lookup. The visible `red_id` is a separate account number.
+- When details are explicitly requested, use `instagram_user_brief` for Instagram's `follower_count` or `youtube_channel_detail` for YouTube's `subscriber_count`. Search results can omit these counts. Preserve the displayed precision of `subscriber_count_text` and label subscribers separately from followers. Report missing counts as unknown and keep explicit zeroes.
 
 ### Xiaohongshu notes and comments
 

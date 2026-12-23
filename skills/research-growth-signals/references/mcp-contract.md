@@ -191,8 +191,25 @@ account result.
 
 Submit these through `research_social_signals`. They return an `analysis_id`, use normal status polling, and expose terminal records through `dataset="social_resources"`.
 
+### Account request examples
+
+Each line is an independent submission to `research_social_signals`. Choose only the operation requested. See [account search and lookup](social-resources.md#account-search-and-lookup) for returned fields and missing metrics.
+
+```jsonl
+{"action":"submit","request":"Find up to five X accounts named ChatGPT","operation":"x_user_search","target":{"keyword":"ChatGPT","x_max_results":5}}
+{"action":"submit","request":"Read the public X profile for OpenAI","operation":"x_user_profile","target":{"x_username":"OpenAI"}}
+{"action":"submit","request":"Look up two public X accounts","operation":"x_users_lookup","target":{"x_usernames":["OpenAI","GoogleDeepMind"]}}
+{"action":"submit","request":"搜索小红书上的 AI 工具账号","operation":"xiaohongshu_user_search","target":{"keyword":"AI工具","page_number":1}}
+```
+
+### Social resource parameters
+
 | Operation | Public request boundary | Continuation |
 | --- | --- | --- |
+| `x_user_search` | `target.keyword` (name or handle, 1–50 characters), optional `target.x_max_results` (1–1000, default 10) | Reuse `data.next_token` as `target.x_next_token` with the same keyword |
+| `x_user_profile` | Exactly one of `target.x_user_id` (decimal string) or `target.x_username` (without @) | None |
+| `x_users_lookup` | Exactly one of `target.x_user_ids` or `target.x_usernames`, 1–100 distinct strings of one type. Omit @ and deduplicate usernames case-insensitively. | None |
+| `xiaohongshu_user_search` | Non-empty `target.keyword` and optional `target.page_number` (default 1) | Use the returned `data.next_page` as `target.page_number` for another requested page |
 | `zhihu_question_detail` | Numeric `question_id` | None |
 | `zhihu_answer_detail` | Numeric `answer_id` | None |
 | `zhihu_question_answers` | Numeric `question_id`; `limit` 1–100; `order` is `default` or `updated` | Reuse returned `cursor`, `offset`, and `session_id` unchanged |

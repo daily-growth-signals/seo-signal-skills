@@ -4,6 +4,8 @@
 
 Search Reddit and X for product ideas, compare competitors’ traffic sources with Similarweb and find topics for your next post.
 
+Search for creators on X and Xiaohongshu, or look up public profiles for up to 100 X accounts at once.
+
 Choose **ChatGPT** or **Grok** beside a question. The link includes the prompt and asks your assistant to check its SignalDig connection first. To change the example, copy the text and replace the topic, website or market before sending.
 
 | My question | Prompt | Ask AI |

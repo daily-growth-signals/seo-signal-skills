@@ -6,6 +6,13 @@
 
 - To be added.
 
+## [2.7.0] - 2026-12-23
+
+### Changes
+
+- Search X and Xiaohongshu accounts and look up X users individually or in batches of up to 100.
+- Use profile links across six platforms and report available X follower counts. Account searches and detail lookups remain independent.
+
 ## [2.6.0] - 2026-12-21
 
 ### Changes
